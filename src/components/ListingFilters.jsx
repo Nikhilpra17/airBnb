@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 import { Button, DateRangePicker, Input, Stepper } from '@/components/ui';
 
@@ -21,10 +21,10 @@ const ListingFilters = ({ onChange }) => {
         onChange={(e) => setSearch(e.target.value)}
       />
       <DateRangePicker
-        placeholder='Add dates'
         value={dates}
-        minDate={new Date()}
         onChange={setDates}
+        minDate={new Date()}
+        placeholder='Add dates'
       />
       <Stepper label='guest' value={guests} onChange={setGuests} />
       <Button onClick={handleSubmit}>
@@ -34,4 +34,4 @@ const ListingFilters = ({ onChange }) => {
   );
 };
 
-export default ListingFilters;
+export default memo(ListingFilters);
